@@ -22,7 +22,7 @@ from __future__ import annotations
 import atexit
 import time
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from typing import ClassVar
 from urllib.parse import urlparse
 
@@ -360,7 +360,7 @@ class FetchPageTool(Tool):
             fetched_at = datetime.fromisoformat(row["fetched_at"])
         except ValueError:
             return None
-        if (datetime.now(UTC) - fetched_at).total_seconds() < (row["ttl_s"] or _deps.page_ttl_s):
+        if (datetime.now(timezone.utc) - fetched_at).total_seconds() < (row["ttl_s"] or _deps.page_ttl_s):
             return row["html"]
         return None
 
@@ -371,5 +371,5 @@ class FetchPageTool(Tool):
             "INSERT INTO page_cache (url, fetched_at, ttl_s, html) VALUES (?, ?, ?, ?) "
             "ON CONFLICT(url) DO UPDATE SET fetched_at = excluded.fetched_at, "
             "ttl_s = excluded.ttl_s, html = excluded.html",
-            (url, datetime.now(UTC).isoformat(), _deps.page_ttl_s, html),
+            (url, datetime.now(timezone.utc).isoformat(), _deps.page_ttl_s, html),
         )

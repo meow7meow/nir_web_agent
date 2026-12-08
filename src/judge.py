@@ -26,7 +26,7 @@ from __future__ import annotations
 import json
 import os
 import re
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup
@@ -251,7 +251,7 @@ def judge_card(db: Database, run_id: str | None = None,
     fields = [f for f in _JUDGE_FIELDS
               if f not in missing and card.get(f) not in (None, "", [])]
     results: dict[str, dict] = {}
-    at = datetime.now(UTC).isoformat()
+    at = datetime.now(timezone.utc).isoformat()
     for f in fields:
         value = _fmt_value(card[f])
         if texts:

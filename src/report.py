@@ -40,7 +40,7 @@ import json
 import os
 import re
 import sqlite3
-from datetime import UTC, datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from src.metrics import cards_without_llm_ratio, golden_f1, load_annotation
 from src.store.db import Database
@@ -1205,7 +1205,7 @@ def build_report(db_path: str, refresh_s: int | None = None) -> str:
         ensure_ascii=False).replace("</", "<\\/")
     default_card_run = card_groups[0][0] if card_groups else ""
     n_eps = len(db.read("SELECT 1 FROM episodes"))
-    ts = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
+    ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     live = (f' · <span class="oktext">● автообновление каждые {int(refresh_s)} с</span>'
             if refresh_s else "")
     traces_json = json.dumps(traces, ensure_ascii=False).replace("</", "<\\/")
@@ -1307,7 +1307,7 @@ def build_cards_report(db_path: str, refresh_s: int | None = None) -> str:
         [[rid, label] for rid, _, label in card_groups],
         ensure_ascii=False).replace("</", "<\\/")
     default_card_run = card_groups[0][0] if card_groups else ""
-    ts = datetime.now(UTC).strftime("%Y-%m-%d %H:%M UTC")
+    ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     live = (f' · <span class="oktext">● автообновление каждые {int(refresh_s)} с</span>'
             if refresh_s else "")
     traces_json = json.dumps(traces, ensure_ascii=False).replace("</", "<\\/")

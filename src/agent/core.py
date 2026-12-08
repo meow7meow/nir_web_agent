@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 import uuid
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
 from .budgets import BudgetExceeded
 from .llm import LLMError, LLMToolCallError, estimate_cost
@@ -70,7 +70,7 @@ class AgentCore:
         steps: list[Step] = []
         answer: dict | None = None
         status = "budget_exhausted"
-        started = datetime.now(UTC)
+        started = datetime.now(timezone.utc)
         self._on_step = on_step
 
         while self.budgets.steps_left:
@@ -160,7 +160,7 @@ class AgentCore:
             if s.observation.startswith("ошибка:") or s.action == "(невалидный вызов)"
         )
         usage = self.budgets.snapshot()
-        finished = datetime.now(UTC)
+        finished = datetime.now(timezone.utc)
         self.memory.db.write(
             "INSERT INTO runs (run_id, goal, status, steps, error_steps, "
             "started_at, finished_at, duration_s, tokens, cost_usd) "
@@ -198,6 +198,6 @@ class AgentCore:
                 step.action,
                 json.dumps(step.action_input, ensure_ascii=False),
                 step.observation,
-                datetime.now(UTC).isoformat(),
+                datetime.now(timezone.utc).isoformat(),
             ),
         )

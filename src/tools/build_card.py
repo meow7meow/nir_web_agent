@@ -30,7 +30,7 @@ import json
 import re
 import unicodedata
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from typing import ClassVar
 
 from src.schemas.card import validate_card
@@ -47,7 +47,7 @@ _MERGE_FIELDS = ("address", "phones", "email", "website", "head", "working_hours
 
 
 def _now() -> str:
-    return datetime.now(UTC).isoformat()
+    return datetime.now(timezone.utc).isoformat()
 
 
 def _card_type(name: str) -> str:
@@ -265,7 +265,7 @@ class BuildCardTool(Tool):
             "ORDER BY checked_at DESC, rowid DESC LIMIT 1", (office,))
         if not rows:
             raise ToolError(f"build_card: «{office}» не найден в каталоге")
-        run_id = str(args.get("run_id") or f"run-{datetime.now(UTC):%Y%m%dT%H%M%S%f}Z")
+        run_id = str(args.get("run_id") or f"run-{datetime.now(timezone.utc):%Y%m%dT%H%M%S%f}Z")
         card = assemble_card(rows[0], extracted, run_id)
         errors = validate_card(card)
         if errors:

@@ -38,7 +38,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from typing import ClassVar
 from urllib.parse import urlparse
 
@@ -85,7 +85,7 @@ _ADDR_KEYWORDS = (
 
 
 def _now() -> str:
-    return datetime.now(UTC).isoformat()
+    return datetime.now(timezone.utc).isoformat()
 
 
 def normalize_phone(raw: str) -> str | None:
@@ -570,7 +570,7 @@ class ExtractStructuredTool(Tool):
         if not fields:
             raise ToolError("extract_structured: пустой список полей (fields)")
         proxy = args.get("proxy")
-        run_id = str(args.get("run_id") or f"run-{datetime.now(UTC):%Y%m%dT%H%M%S%f}Z")
+        run_id = str(args.get("run_id") or f"run-{datetime.now(timezone.utc):%Y%m%dT%H%M%S%f}Z")
 
         pages: list[_Page] = []
         errors: list[str] = []

@@ -19,7 +19,7 @@ import json
 import os
 import sys
 import time
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
 from src.agent.budgets import Budgets
 from src.agent.core import AgentCore
@@ -197,7 +197,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             while True:
                 writer(db_path, out, refresh_s=args.watch)
-                print(f"  {datetime.now(UTC).strftime('%H:%M:%S')} — отчёт обновлён")
+                print(f"  {datetime.now(timezone.utc).strftime('%H:%M:%S')} — отчёт обновлён")
                 time.sleep(args.watch)
         except KeyboardInterrupt:
             print("\nОстановлено.")

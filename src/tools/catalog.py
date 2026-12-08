@@ -22,7 +22,7 @@ import json
 import re
 import time
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from typing import ClassVar
 
 from bs4 import BeautifulSoup
@@ -243,7 +243,7 @@ class CatalogSearchTool(Tool):
         )
         if not rows:
             return None
-        now = datetime.now(UTC)
+        now = datetime.now(timezone.utc)
         valid: list[dict] = []
         for row in rows:
             try:
@@ -266,7 +266,7 @@ class CatalogSearchTool(Tool):
         """Перезаписать таблицу catalog (запись — код модуля, БЗ-3)."""
         if _deps.db is None:
             return
-        now = datetime.now(UTC).isoformat()
+        now = datetime.now(timezone.utc).isoformat()
         _deps.db.write("DELETE FROM catalog")
         for rec in records:
             _deps.db.write(
@@ -333,7 +333,7 @@ class CatalogRegisterTool(Tool):
         email = str(args.get("email", "")).strip()
         phones = [str(p).strip() for p in (args.get("phones") or [])
                   if str(p).strip()]
-        now = datetime.now(UTC).isoformat()
+        now = datetime.now(timezone.utc).isoformat()
         db.write(
             "INSERT INTO catalog "
             "(url, name, country, address, email, phones, checked_at, source) "

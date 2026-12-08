@@ -8,7 +8,7 @@
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 PROMPTS_DIR = Path(__file__).resolve().parents[2] / "prompts"
@@ -58,7 +58,7 @@ class Planner:
             for s in tool_specs
         )
         return (
-            f"Текущая дата: {datetime.now(UTC).date().isoformat()}.\n\n"
+            f"Текущая дата: {datetime.now(timezone.utc).date().isoformat()}.\n\n"
             f"{self.router_prompt}\n\n"
             "## Доступные инструменты\n"
             f"{specs}\n\n"

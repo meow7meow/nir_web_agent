@@ -1,5 +1,5 @@
 """Тесты планировщика: системный промпт, история, finish, невалидный вызов."""
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 
 import pytest
 
@@ -145,9 +145,9 @@ def test_system_message_contains_current_date():
     """LLM должна знать сегодняшнюю дату: без неё в запросах плывёт «год из
     обучения» (живые прогоны 2026-11: «proxy list 2024»/«2025»/«2026»)."""
     p = Planner(FakeLLM([]), router_prompt="R")
-    before = datetime.now(UTC).date().isoformat()
+    before = datetime.now(timezone.utc).date().isoformat()
     msg = p.system_message([SPEC_WEB_SEARCH])
-    after = datetime.now(UTC).date().isoformat()
+    after = datetime.now(timezone.utc).date().isoformat()
     assert f"Текущая дата: {before}" in msg or f"Текущая дата: {after}" in msg
 
 

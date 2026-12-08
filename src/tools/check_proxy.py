@@ -40,7 +40,7 @@ import ipaddress
 import re
 import time
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from typing import ClassVar
 
 import httpx
@@ -265,7 +265,7 @@ class CheckProxyTool(Tool):
         """БЗ-3: запись в пул — только кодом модуля. Дедупликация по (ip, port)."""
         if _deps.db is None:
             return
-        now = datetime.now(UTC).isoformat()
+        now = datetime.now(timezone.utc).isoformat()
         _deps.db.write(
             "INSERT INTO proxies (ip, port, protocol, country, anonymous, "
             "latency_ms, source_url, checked_at, fail_count, rating, "

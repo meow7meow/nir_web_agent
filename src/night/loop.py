@@ -31,7 +31,7 @@ extract_structured) — воспроизводимо и дёшево, а ноч�
 from __future__ import annotations
 
 import json
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from urllib.parse import urlparse
 
 import httpx
@@ -61,7 +61,7 @@ _rate = RateLimiter()
 
 
 def _now() -> str:
-    return datetime.now(UTC).isoformat()
+    return datetime.now(timezone.utc).isoformat()
 
 
 def _empty_proxies() -> dict:
@@ -349,7 +349,7 @@ def run_night_cycle(db, *, offline: bool = False, card_limit: int = 5,
     :param run_id: метка цикла (по умолчанию night-<время UTC>).
     :returns: отчёт цикла: ``{"run_id", "offline", "proxies", "cards"}``.
     """
-    run_id = run_id or f"night-{datetime.now(UTC):%Y%m%dT%H%M%SZ}"
+    run_id = run_id or f"night-{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}"
     started = _now()
     errors: list[str] = []
     if offline:
