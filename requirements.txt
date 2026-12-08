@@ -1,0 +1,15 @@
+# Ядро
+httpx>=0.27
+beautifulsoup4>=4.12
+lxml>=5.0
+playwright>=1.44        # headless для mid.ru (ФТ-3.1); после: playwright install chromium
+openai>=1.30           # тонкий OpenAI-compatible клиент (адаптер llm.py)
+pyyaml>=6.0
+tenacity>=8.3          # ретраи сетевых вызовов
+
+# UI (подкоманда ui, ФТ-5.3; не нужен для CLI)
+PyQt6>=6.6
+
+# Разработка
+pytest>=8.0
+ruff>=0.4
